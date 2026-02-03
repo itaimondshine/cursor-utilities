@@ -1,0 +1,213 @@
+================================================================================
+MULTI-AGENT COMPUTATION GRAPH SYSTEM
+================================================================================
+
+[1/3] Reader Agent: Generating computation graph...
+
+⚠ Validation error occurred: status_code: 502, model_name: qwen3:14b, body: <!DOCTYPE html>
+<html class="h-full" lang="en-US" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preload" href="https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-Regular-WebS.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-RegularItalic-WebS.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-Medium-WebS.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-MediumItalic-WebS.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-Text.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-TextItalic.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-SemiBold.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-SemiBoldItalic.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <meta name="author" content="ngrok">
+    <meta name="description" content="ngrok is the fastest way to put anything on the internet with a single command.">
+    <link href="https://ngrok.com/assets/favicon.ico" rel="shortcut icon" type="image/x-icon">
+    <meta name="robots" content="noindex, nofollow">
+    <link id="style" rel="stylesheet" href="https://cdn.ngrok.com/static/css/error.css">
+    <noscript>Traffic successfully made it to the ngrok agent, but the agent failed to establish a connection to the upstream web service at localhost:11434. (ERR_NGROK_8012)</noscript>
+    <script id="script" src="https://cdn.ngrok.com/static/js/error.js" type="text/javascript"></script>
+  </head>
+  <body class="h-full" id="ngrok">
+    <div id="root" data-payload="eyJhZGRyIjoibG9jYWxob3N0OjExNDM0IiwiY2RuQmFzZSI6Imh0dHBzOi8vY2RuLm5ncm9rLmNvbS8iLCJjb2RlIjoiODAxMiIsImVycm9yVGV4dCI6ImRpYWwgdGNwIFs6OjFdOjExNDM0OiBjb25uZWN0OiBjb25uZWN0aW9uIHJlZnVzZWQiLCJtZXNzYWdlIjoiVHJhZmZpYyBzdWNjZXNzZnVsbHkgbWFkZSBpdCB0byB0aGUgbmdyb2sgYWdlbnQsIGJ1dCB0aGUgYWdlbnQgZmFpbGVkIHRvIGVzdGFibGlzaCBhIGNvbm5lY3Rpb24gdG8gdGhlIHVwc3RyZWFtIHdlYiBzZXJ2aWNlIGF0IGxvY2FsaG9zdDoxMTQzNC4iLCJzY2hlbWUiOiJodHRwIiwidGl0bGUiOiJCYWQgR2F0ZXdheSJ9"></div>
+  </body>
+</html>
+
+📋 Attempting to retrieve raw output for debugging...
+  ⚠ Could not iterate events: status_code: 502, model_name: qwen3:14b, body: <!DOCTYPE html>
+<html class="h-full" lang="en-US" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preload" href="https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-Regular-WebS.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-RegularItalic-WebS.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-Medium-WebS.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-MediumItalic-WebS.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-Text.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-TextItalic.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-SemiBold.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-SemiBoldItalic.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <meta name="author" content="ngrok">
+    <meta name="description" content="ngrok is the fastest way to put anything on the internet with a single command.">
+    <link href="https://ngrok.com/assets/favicon.ico" rel="shortcut icon" type="image/x-icon">
+    <meta name="robots" content="noindex, nofollow">
+    <link id="style" rel="stylesheet" href="https://cdn.ngrok.com/static/css/error.css">
+    <noscript>Traffic successfully made it to the ngrok agent, but the agent failed to establish a connection to the upstream web service at localhost:11434. (ERR_NGROK_8012)</noscript>
+    <script id="script" src="https://cdn.ngrok.com/static/js/error.js" type="text/javascript"></script>
+  </head>
+  <body class="h-full" id="ngrok">
+    <div id="root" data-payload="eyJhZGRyIjoibG9jYWxob3N0OjExNDM0IiwiY2RuQmFzZSI6Imh0dHBzOi8vY2RuLm5ncm9rLmNvbS8iLCJjb2RlIjoiODAxMiIsImVycm9yVGV4dCI6ImRpYWwgdGNwIFs6OjFdOjExNDM0OiBjb25uZWN0OiBjb25uZWN0aW9uIHJlZnVzZWQiLCJtZXNzYWdlIjoiVHJhZmZpYyBzdWNjZXNzZnVsbHkgbWFkZSBpdCB0byB0aGUgbmdyb2sgYWdlbnQsIGJ1dCB0aGUgYWdlbnQgZmFpbGVkIHRvIGVzdGFibGlzaCBhIGNvbm5lY3Rpb24gdG8gdGhlIHVwc3RyZWFtIHdlYiBzZXJ2aWNlIGF0IGxvY2FsaG9zdDoxMTQzNC4iLCJzY2hlbWUiOiJodHRwIiwidGl0bGUiOiJCYWQgR2F0ZXdheSJ9"></div>
+  </body>
+</html>
+  ⚠ No raw output captured
+✗ Error generating graph: status_code: 502, model_name: qwen3:14b, body: <!DOCTYPE html>
+<html class="h-full" lang="en-US" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preload" href="https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-Regular-WebS.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-RegularItalic-WebS.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-Medium-WebS.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-MediumItalic-WebS.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-Text.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-TextItalic.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-SemiBold.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-SemiBoldItalic.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <meta name="author" content="ngrok">
+    <meta name="description" content="ngrok is the fastest way to put anything on the internet with a single command.">
+    <link href="https://ngrok.com/assets/favicon.ico" rel="shortcut icon" type="image/x-icon">
+    <meta name="robots" content="noindex, nofollow">
+    <link id="style" rel="stylesheet" href="https://cdn.ngrok.com/static/css/error.css">
+    <noscript>Traffic successfully made it to the ngrok agent, but the agent failed to establish a connection to the upstream web service at localhost:11434. (ERR_NGROK_8012)</noscript>
+    <script id="script" src="https://cdn.ngrok.com/static/js/error.js" type="text/javascript"></script>
+  </head>
+  <body class="h-full" id="ngrok">
+    <div id="root" data-payload="eyJhZGRyIjoibG9jYWxob3N0OjExNDM0IiwiY2RuQmFzZSI6Imh0dHBzOi8vY2RuLm5ncm9rLmNvbS8iLCJjb2RlIjoiODAxMiIsImVycm9yVGV4dCI6ImRpYWwgdGNwIFs6OjFdOjExNDM0OiBjb25uZWN0OiBjb25uZWN0aW9uIHJlZnVzZWQiLCJtZXNzYWdlIjoiVHJhZmZpYyBzdWNjZXNzZnVsbHkgbWFkZSBpdCB0byB0aGUgbmdyb2sgYWdlbnQsIGJ1dCB0aGUgYWdlbnQgZmFpbGVkIHRvIGVzdGFibGlzaCBhIGNvbm5lY3Rpb24gdG8gdGhlIHVwc3RyZWFtIHdlYiBzZXJ2aWNlIGF0IGxvY2FsaG9zdDoxMTQzNC4iLCJzY2hlbWUiOiJodHRwIiwidGl0bGUiOiJCYWQgR2F0ZXdheSJ9"></div>
+  </body>
+</html>Traceback (most recent call last):
+  File "/home/nlp/itaimond1/phd/reasoning/.venv/lib/python3.12/site-packages/pydantic_ai/models/openai.py", line 581, in _completions_create
+    return await self.client.chat.completions.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nlp/itaimond1/phd/reasoning/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2678, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/nlp/itaimond1/phd/reasoning/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1797, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nlp/itaimond1/phd/reasoning/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1597, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.InternalServerError: <!DOCTYPE html>
+<html class="h-full" lang="en-US" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preload" href="https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-Regular-WebS.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-RegularItalic-WebS.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-Medium-WebS.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-MediumItalic-WebS.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-Text.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-TextItalic.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-SemiBold.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-SemiBoldItalic.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <meta name="author" content="ngrok">
+    <meta name="description" content="ngrok is the fastest way to put anything on the internet with a single command.">
+    <link href="https://ngrok.com/assets/favicon.ico" rel="shortcut icon" type="image/x-icon">
+    <meta name="robots" content="noindex, nofollow">
+    <link id="style" rel="stylesheet" href="https://cdn.ngrok.com/static/css/error.css">
+    <noscript>Traffic successfully made it to the ngrok agent, but the agent failed to establish a connection to the upstream web service at localhost:11434. (ERR_NGROK_8012)</noscript>
+    <script id="script" src="https://cdn.ngrok.com/static/js/error.js" type="text/javascript"></script>
+  </head>
+  <body class="h-full" id="ngrok">
+    <div id="root" data-payload="eyJhZGRyIjoibG9jYWxob3N0OjExNDM0IiwiY2RuQmFzZSI6Imh0dHBzOi8vY2RuLm5ncm9rLmNvbS8iLCJjb2RlIjoiODAxMiIsImVycm9yVGV4dCI6ImRpYWwgdGNwIFs6OjFdOjExNDM0OiBjb25uZWN0OiBjb25uZWN0aW9uIHJlZnVzZWQiLCJtZXNzYWdlIjoiVHJhZmZpYyBzdWNjZXNzZnVsbHkgbWFkZSBpdCB0byB0aGUgbmdyb2sgYWdlbnQsIGJ1dCB0aGUgYWdlbnQgZmFpbGVkIHRvIGVzdGFibGlzaCBhIGNvbm5lY3Rpb24gdG8gdGhlIHVwc3RyZWFtIHdlYiBzZXJ2aWNlIGF0IGxvY2FsaG9zdDoxMTQzNC4iLCJzY2hlbWUiOiJodHRwIiwidGl0bGUiOiJCYWQgR2F0ZXdheSJ9"></div>
+  </body>
+</html>
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/nlp/itaimond1/phd/reasoning/main.py", line 45, in process_solution
+    graph = await generate_graph(solution_text, model_name=model_name, base_url=base_url, verbose=verbose)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nlp/itaimond1/phd/reasoning/agents/reader.py", line 212, in generate_graph
+    result = await agent.run(solution_text)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nlp/itaimond1/phd/reasoning/.venv/lib/python3.12/site-packages/pydantic_ai/agent/abstract.py", line 258, in run
+    async with self.iter(
+               ^^^^^^^^^^
+  File "/home/nlp/itaimond1/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 231, in __aexit__
+    await self.gen.athrow(value)
+  File "/home/nlp/itaimond1/phd/reasoning/.venv/lib/python3.12/site-packages/pydantic_ai/agent/__init__.py", line 705, in iter
+    async with graph.iter(
+               ^^^^^^^^^^^
+  File "/home/nlp/itaimond1/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 231, in __aexit__
+    await self.gen.athrow(value)
+  File "/home/nlp/itaimond1/phd/reasoning/.venv/lib/python3.12/site-packages/pydantic_graph/beta/graph.py", line 270, in iter
+    async with GraphRun[StateT, DepsT, OutputT](
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nlp/itaimond1/phd/reasoning/.venv/lib/python3.12/site-packages/pydantic_graph/beta/graph.py", line 423, in __aexit__
+    await self._async_exit_stack.__aexit__(exc_type, exc_val, exc_tb)
+  File "/home/nlp/itaimond1/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 754, in __aexit__
+    raise exc_details[1]
+  File "/home/nlp/itaimond1/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 735, in __aexit__
+    cb_suppress = cb(*exc_details)
+                  ^^^^^^^^^^^^^^^^
+  File "/home/nlp/itaimond1/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/home/nlp/itaimond1/phd/reasoning/.venv/lib/python3.12/site-packages/pydantic_graph/beta/graph.py", line 981, in _unwrap_exception_groups
+    raise exception
+  File "/home/nlp/itaimond1/phd/reasoning/.venv/lib/python3.12/site-packages/pydantic_graph/beta/graph.py", line 750, in _run_tracked_task
+    result = await self._run_task(t_)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nlp/itaimond1/phd/reasoning/.venv/lib/python3.12/site-packages/pydantic_graph/beta/graph.py", line 782, in _run_task
+    output = await node.call(step_context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nlp/itaimond1/phd/reasoning/.venv/lib/python3.12/site-packages/pydantic_graph/beta/step.py", line 253, in _call_node
+    return await node.run(GraphRunContext(state=ctx.state, deps=ctx.deps))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nlp/itaimond1/phd/reasoning/.venv/lib/python3.12/site-packages/pydantic_ai/_agent_graph.py", line 449, in run
+    return await self._make_request(ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nlp/itaimond1/phd/reasoning/.venv/lib/python3.12/site-packages/pydantic_ai/_agent_graph.py", line 494, in _make_request
+    model_response = await ctx.deps.model.request(message_history, model_settings, model_request_parameters)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nlp/itaimond1/phd/reasoning/.venv/lib/python3.12/site-packages/pydantic_ai/models/openai.py", line 499, in request
+    response = await self._completions_create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nlp/itaimond1/phd/reasoning/.venv/lib/python3.12/site-packages/pydantic_ai/models/openai.py", line 613, in _completions_create
+    raise ModelHTTPError(status_code=status_code, model_name=self.model_name, body=e.body) from e
+pydantic_ai.exceptions.ModelHTTPError: status_code: 502, model_name: qwen3:14b, body: <!DOCTYPE html>
+<html class="h-full" lang="en-US" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preload" href="https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-Regular-WebS.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-RegularItalic-WebS.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-Medium-WebS.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-MediumItalic-WebS.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-Text.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-TextItalic.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-SemiBold.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-SemiBoldItalic.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <meta name="author" content="ngrok">
+    <meta name="description" content="ngrok is the fastest way to put anything on the internet with a single command.">
+    <link href="https://ngrok.com/assets/favicon.ico" rel="shortcut icon" type="image/x-icon">
+    <meta name="robots" content="noindex, nofollow">
+    <link id="style" rel="stylesheet" href="https://cdn.ngrok.com/static/css/error.css">
+    <noscript>Traffic successfully made it to the ngrok agent, but the agent failed to establish a connection to the upstream web service at localhost:11434. (ERR_NGROK_8012)</noscript>
+    <script id="script" src="https://cdn.ngrok.com/static/js/error.js" type="text/javascript"></script>
+  </head>
+  <body class="h-full" id="ngrok">
+    <div id="root" data-payload="eyJhZGRyIjoibG9jYWxob3N0OjExNDM0IiwiY2RuQmFzZSI6Imh0dHBzOi8vY2RuLm5ncm9rLmNvbS8iLCJjb2RlIjoiODAxMiIsImVycm9yVGV4dCI6ImRpYWwgdGNwIFs6OjFdOjExNDM0OiBjb25uZWN0OiBjb25uZWN0aW9uIHJlZnVzZWQiLCJtZXNzYWdlIjoiVHJhZmZpYyBzdWNjZXNzZnVsbHkgbWFkZSBpdCB0byB0aGUgbmdyb2sgYWdlbnQsIGJ1dCB0aGUgYWdlbnQgZmFpbGVkIHRvIGVzdGFibGlzaCBhIGNvbm5lY3Rpb24gdG8gdGhlIHVwc3RyZWFtIHdlYiBzZXJ2aWNlIGF0IGxvY2FsaG9zdDoxMTQzNC4iLCJzY2hlbWUiOiJodHRwIiwidGl0bGUiOiJCYWQgR2F0ZXdheSJ9"></div>
+  </body>
+</html>
+
+
+Full traceback:
+
+================================================================================
+RESULTS (JSON):
+================================================================================
+{
+  "success": false,
+  "error": "Reader agent failed: status_code: 502, model_name: qwen3:14b, body: <!DOCTYPE html>\n<html class=\"h-full\" lang=\"en-US\" dir=\"ltr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <link rel=\"preload\" href=\"https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-Regular-WebS.woff\" as=\"font\" type=\"font/woff\" crossorigin=\"anonymous\" />\n    <link rel=\"preload\" href=\"https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-RegularItalic-WebS.woff\" as=\"font\" type=\"font/woff\" crossorigin=\"anonymous\" />\n    <link rel=\"preload\" href=\"https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-Medium-WebS.woff\" as=\"font\" type=\"font/woff\" crossorigin=\"anonymous\" />\n    <link rel=\"preload\" href=\"https://assets.ngrok.com/fonts/euclid-square/EuclidSquare-MediumItalic-WebS.woff\" as=\"font\" type=\"font/woff\" crossorigin=\"anonymous\" />\n    <link rel=\"preload\" href=\"https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-Text.woff\" as=\"font\" type=\"font/woff\" crossorigin=\"anonymous\" />\n    <link rel=\"preload\" href=\"https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-TextItalic.woff\" as=\"font\" type=\"font/woff\" crossorigin=\"anonymous\" />\n    <link rel=\"preload\" href=\"https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-SemiBold.woff\" as=\"font\" type=\"font/woff\" crossorigin=\"anonymous\" />\n    <link rel=\"preload\" href=\"https://assets.ngrok.com/fonts/ibm-plex-mono/IBMPlexMono-SemiBoldItalic.woff\" as=\"font\" type=\"font/woff\" crossorigin=\"anonymous\" />\n    <meta name=\"author\" content=\"ngrok\">\n    <meta name=\"description\" content=\"ngrok is the fastest way to put anything on the internet with a single command.\">\n    <link href=\"https://ngrok.com/assets/favicon.ico\" rel=\"shortcut icon\" type=\"image/x-icon\">\n    <meta name=\"robots\" content=\"noindex, nofollow\">\n    <link id=\"style\" rel=\"stylesheet\" href=\"https://cdn.ngrok.com/static/css/error.css\">\n    <noscript>Traffic successfully made it to the ngrok agent, but the agent failed to establish a connection to the upstream web service at localhost:11434. (ERR_NGROK_8012)</noscript>\n    <script id=\"script\" src=\"https://cdn.ngrok.com/static/js/error.js\" type=\"text/javascript\"></script>\n  </head>\n  <body class=\"h-full\" id=\"ngrok\">\n    <div id=\"root\" data-payload=\"eyJhZGRyIjoibG9jYWxob3N0OjExNDM0IiwiY2RuQmFzZSI6Imh0dHBzOi8vY2RuLm5ncm9rLmNvbS8iLCJjb2RlIjoiODAxMiIsImVycm9yVGV4dCI6ImRpYWwgdGNwIFs6OjFdOjExNDM0OiBjb25uZWN0OiBjb25uZWN0aW9uIHJlZnVzZWQiLCJtZXNzYWdlIjoiVHJhZmZpYyBzdWNjZXNzZnVsbHkgbWFkZSBpdCB0byB0aGUgbmdyb2sgYWdlbnQsIGJ1dCB0aGUgYWdlbnQgZmFpbGVkIHRvIGVzdGFibGlzaCBhIGNvbm5lY3Rpb24gdG8gdGhlIHVwc3RyZWFtIHdlYiBzZXJ2aWNlIGF0IGxvY2FsaG9zdDoxMTQzNC4iLCJzY2hlbWUiOiJodHRwIiwidGl0bGUiOiJCYWQgR2F0ZXdheSJ9\"></div>\n  </body>\n</html>",
+  "graph": null,
+  "execution": null,
+  "verification": null
+}

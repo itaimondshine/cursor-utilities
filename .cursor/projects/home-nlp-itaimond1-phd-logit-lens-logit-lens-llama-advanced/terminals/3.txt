@@ -1,0 +1,589 @@
+---
+pid: 4189780
+cwd: /home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced
+active_command: docker compose up
+last_command: ^C
+---
+  if (!matrix) return <div>Invalid head</div>;
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1097 |                          const saveName = `${selectedModel.split('/').pop()}_${text.slice(0, 10).replace(/\s+/g, '_')}...
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1098 |                          return <AttentionHeatmap data={matrix} tokens={tokens} title={`Layer ${attnLayer}, Head ${att...
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1099 |                        }
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1100 |  
+logit-lens-frontend  |        |  ^
+logit-lens-frontend  |   1101 |                        if (attnAggregation === 'specific_grid') {
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1102 |                          const layerData = attnData[attnLayer]; // [heads, seq, seq]
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1103 |                          if (!layerData) return <div>Invalid layer</div>;
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1104 |  
+logit-lens-frontend  |        |  ^
+logit-lens-frontend  |   1105 |                          const handleSaveGrid = async () => {
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1106 |                            try {
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1107 |                              const res = await axios.post(`${API_URL}/save_grid_visualization`, {
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1108 |                                grid_data: layerData,
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1109 |                                tokens: tokens,
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1110 |                                title: `${selectedModel.split('/').pop()}_${text.slice(0, 10).replace(/\s+/g, '_')}_L${...
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1111 |                                grid_type: "head_grid"
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1112 |                              });
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1113 |                              alert(`Grid visualization saved to: ${res.data.filepath}`);
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1114 |                            } catch (err) {
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1115 |                              console.error("Failed to save grid visualization", err);
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1116 |                              alert("Failed to save grid visualization");
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1117 |                            }
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1118 |                          };
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1119 |  
+logit-lens-frontend  |        |  ^
+logit-lens-frontend  |   1120 |                          return (
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1121 |                            <div>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1122 |                              <div style={{ marginBottom: '10px' }}>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1123 |                                <button onClick={handleSaveGrid} className="save-btn">
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1124 |                                  Save All Heads
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1125 |                                </button>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1126 |                              </div>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1127 |                              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1128 |                                {layerData.map((headData: number[][], h: number) => (
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1129 |                                  <AttentionHeatmap
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1130 |                                    key={h}
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1131 |                                    data={headData}
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1132 |                                    tokens={tokens}
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1133 |                                    title={`Head ${h}`}
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1134 |                                    size={15} // Smaller size for grid
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1135 |                                  />
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1136 |                                ))}
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1137 |                              </div>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1138 |                            </div>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1139 |                          );
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1140 |                        }
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1141 |  
+logit-lens-frontend  |        |  ^
+logit-lens-frontend  |   1142 |                        if (attnAggregation === 'layer_mean_grid') {
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1143 |                          // Compute mean for ALL layers
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1144 |                          const numLayers = attnData.length;
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1145 |                          const numHeads = attnData[0].length;
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1146 |                          const seqLen = attnData[0][0].length;
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1147 |  
+logit-lens-frontend  |        |  ^
+logit-lens-frontend  |   1148 |                          // Pre-compute means for all layers
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1149 |                          const layerMeans: number[][][] = [];
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1150 |                          for (let l = 0; l < numLayers; l++) {
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1151 |                            const avgMatrix = Array(seqLen).fill(0).map(() => Array(seqLen).fill(0));
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1152 |                            for (let h = 0; h < numHeads; h++) {
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1153 |                              for (let i = 0; i < seqLen; i++) {
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1154 |                                for (let j = 0; j < seqLen; j++) {
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1155 |                                  avgMatrix[i][j] += attnData[l][h][i][j];
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1156 |                                }
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1157 |                              }
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1158 |                            }
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1159 |                            for (let i = 0; i < seqLen; i++) {
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1160 |                              for (let j = 0; j < seqLen; j++) {
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1161 |                                avgMatrix[i][j] /= numHeads;
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1162 |                              }
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1163 |                            }
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1164 |                            layerMeans.push(avgMatrix);
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1165 |                          }
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1166 |  
+logit-lens-frontend  |        |  ^
+logit-lens-frontend  |   1167 |                          const handleSaveGrid = async () => {
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1168 |                            try {
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1169 |                              const res = await axios.post(`${API_URL}/save_grid_visualization`, {
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1170 |                                grid_data: layerMeans,
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1171 |                                tokens: tokens,
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1172 |                                title: `${selectedModel.split('/').pop()}_${text.slice(0, 10).replace(/\s+/g, '_')}_All...
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1173 |                                grid_type: "layer_grid"
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1174 |                              });
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1175 |                              alert(`Grid visualization saved to: ${res.data.filepath}`);
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1176 |                            } catch (err) {
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1177 |                              console.error("Failed to save grid visualization", err);
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1178 |                              alert("Failed to save grid visualization");
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1179 |                            }
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1180 |                          };
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1181 |  
+logit-lens-frontend  |        |  ^
+logit-lens-frontend  |   1182 |                          return (
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1183 |                            <div>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1184 |                              <div style={{ marginBottom: '10px' }}>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1185 |                                <button onClick={handleSaveGrid} className="save-btn">
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1186 |                                  Save All Layers
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1187 |                                </button>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1188 |                              </div>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1189 |                              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1190 |                                {layerMeans.map((layerData: number[][], l: number) => (
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1191 |                                  <AttentionHeatmap
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1192 |                                    key={l}
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1193 |                                    data={layerData}
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1194 |                                    tokens={tokens}
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1195 |                                    title={`Layer ${l}`}
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1196 |                                    size={15} // Smaller size for grid
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1197 |                                  />
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1198 |                                ))}
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1199 |                              </div>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1200 |                            </div>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1201 |                          );
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1202 |                        }
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1203 |  
+logit-lens-frontend  |        |  ^
+logit-lens-frontend  |   1204 |                        return null;
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1205 |                      })()}
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1206 |                    </>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1207 |                  )}
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1208 |                </>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1209 |              )}
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^
+logit-lens-frontend  |   1210 |            </div>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1211 |          )}
+logit-lens-frontend  |        |  ^^^^^^^^^^
+logit-lens-frontend  |   1212 |        </main>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^
+logit-lens-frontend  |   1213 |  
+logit-lens-frontend  |        |  ^
+logit-lens-frontend  |   1214 |  
+logit-lens-frontend  |        |  ^
+logit-lens-frontend  |   1215 |        {/* Global Fixed Tooltip */}
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1216 |        {
+logit-lens-frontend  |        |  ^^^^^^^
+logit-lens-frontend  |   1217 |          tooltipData && (() => {
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1218 |            const TOOLTIP_WIDTH = 200; // approximate width
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1219 |            const TOOLTIP_HEIGHT = 150; // approximate height
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1220 |            const VIEWPORT_PADDING = 10;
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1221 |  
+logit-lens-frontend  |        |  ^
+logit-lens-frontend  |   1222 |            let top = tooltipData.rect.bottom + 4;
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1223 |            let left = tooltipData.rect.left + (tooltipData.rect.width / 2);
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1224 |  
+logit-lens-frontend  |        |  ^
+logit-lens-frontend  |   1225 |            // Vertical boundary check
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1226 |            if (top + TOOLTIP_HEIGHT > window.innerHeight) {
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1227 |              top = tooltipData.rect.top - TOOLTIP_HEIGHT - 4; // Show above
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1228 |            }
+logit-lens-frontend  |        |  ^^^^^^^^^^^
+logit-lens-frontend  |   1229 |  
+logit-lens-frontend  |        |  ^
+logit-lens-frontend  |   1230 |            // Horizontal boundary check
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1231 |            if (left + (TOOLTIP_WIDTH / 2) > window.innerWidth - VIEWPORT_PADDING) {
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1232 |              left = window.innerWidth - (TOOLTIP_WIDTH / 2) - VIEWPORT_PADDING;
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1233 |            } else if (left - (TOOLTIP_WIDTH / 2) < VIEWPORT_PADDING) {
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1234 |              left = (TOOLTIP_WIDTH / 2) + VIEWPORT_PADDING;
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1235 |            }
+logit-lens-frontend  |        |  ^^^^^^^^^^^
+logit-lens-frontend  |   1236 |  
+logit-lens-frontend  |        |  ^
+logit-lens-frontend  |   1237 |            return (
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1238 |              <div style={{
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1239 |                position: 'fixed',
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1240 |                top: top,
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1241 |                left: left,
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1242 |                transform: 'translateX(-50%)',
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1243 |                backgroundColor: '#1a1a1a',
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1244 |                border: '1px solid #444',
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1245 |                borderRadius: '4px',
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1246 |                padding: '8px',
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1247 |                zIndex: 9999, // High z-index to ensure it's on top
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1248 |                minWidth: '180px',
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1249 |                boxShadow: '0 4px 6px rgba(0,0,0,0.3)',
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1250 |                pointerEvents: 'none', // Prevent tooltip from interfering with mouse events
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1251 |                whiteSpace: 'nowrap'
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1252 |              }}>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1253 |                <div style={{ fontSize: '0.8em', fontWeight: 'bold', marginBottom: '6px', color: '#aaa' }}>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1254 |                  {tooltipData.layerName} - Pos {tooltipData.token}
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1255 |                </div>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1256 |                {tooltipData.preds.map((pred, idx) => (
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1257 |                  <div key={idx} style={{
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1258 |                    fontSize: '0.75em',
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1259 |                    padding: '2px 0',
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1260 |                    display: 'flex',
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1261 |                    justifyContent: 'space-between',
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1262 |                    gap: '12px',
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1263 |                    color: idx === 0 ? '#fff' : '#ccc'
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1264 |                  }}>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1265 |                    <span style={{ fontWeight: idx === 0 ? 'bold' : 'normal' }}>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1266 |                      {idx + 1}. {pred.token}
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1267 |                    </span>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1268 |                    <span style={{ color: '#888' }}>{(pred.prob * 100).toFixed(1)}%</span>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1269 |                  </div>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1270 |                ))}
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1271 |              </div>
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1272 |            );
+logit-lens-frontend  |        |  ^^^^^^^^^^^^
+logit-lens-frontend  |   1273 |          })()
+logit-lens-frontend  |        |  ^^^^^^^^^^^^
+logit-lens-frontend  |   1274 |        }
+logit-lens-frontend  |        |  ^^^^^^^
+logit-lens-frontend  |   1275 |      </div >
+logit-lens-frontend  |        |  ^^^^^^^^^^^
+logit-lens-frontend  |   1276 |    )
+logit-lens-frontend  |        |  ^^^
+logit-lens-frontend  |   1277 |  }
+logit-lens-frontend  |        |  ^
+logit-lens-frontend  |   1278 |  
+logit-lens-frontend  |        |  ^
+logit-lens-frontend  |   1279 |  export default App
+logit-lens-frontend  |        |  ^^^^^^^^^^^^^^^^^^
+logit-lens-frontend  |   1280 |  
+logit-lens-frontend  |        |  ^
+logit-lens-frontend  |       at transformWithOxc (file:///app/node_modules/vite/dist/node/chunks/node.js:5148:19)
+logit-lens-frontend  |       at async TransformPluginContext.transform (file:///app/node_modules/vite/dist/node/chunks/node.js:5227:20)
+logit-lens-frontend  |       at async EnvironmentPluginContainer.transform (file:///app/node_modules/vite/dist/node/chunks/node.js:30468:14)
+logit-lens-frontend  |       at async loadAndTransform (file:///app/node_modules/vite/dist/node/chunks/node.js:21586:26)
+logit-lens-frontend  |       at async viteTransformMiddleware (file:///app/node_modules/vite/dist/node/chunks/node.js:26148:20)
+logit-lens-frontend  | 9:30:39 PM [vite] (client) hmr update /src/App.tsx
+logit-lens-frontend  | 9:30:47 PM [vite] (client) hmr update /src/App.tsx
+logit-lens-frontend  | 9:30:54 PM [vite] (client) hmr update /src/App.tsx
+logit-lens-frontend  | 9:31:32 PM [vite] (client) hmr update /src/App.tsx
+logit-lens-frontend  | 9:31:33 PM [vite] (client) hmr update /src/App.tsx
+logit-lens-frontend  | 9:31:37 PM [vite] (client) hmr update /src/App.tsx
+logit-lens-frontend  | 9:31:40 PM [vite] (client) hmr update /src/App.tsx
+logit-lens-frontend  | 9:31:42 PM [vite] (client) hmr update /src/App.tsx
+logit-lens-frontend  | 9:31:46 PM [vite] (client) hmr update /src/App.tsx
+Gracefully Stopping... press Ctrl+C again to force
+ Container logit-lens-frontend  Stopping
+logit-lens-frontend  | npm error path /app
+logit-lens-frontend  | npm error command failed
+logit-lens-frontend  | npm error signal SIGTERM
+logit-lens-frontend  | npm error command sh -c vite --host 0.0.0.0
+logit-lens-frontend  | npm error A complete log of this run can be found in: /root/.npm/_logs/2025-12-10T21_30_01_697Z-debug-0.log
+ Container logit-lens-frontend  Stopped
+logit-lens-frontend exited with code 1
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ docker compose up
+WARN[0000] /home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
+Attaching to logit-lens-frontend
+logit-lens-frontend  | 
+logit-lens-frontend  | > frontend@0.0.0 dev
+logit-lens-frontend  | > vite --host 0.0.0.0
+logit-lens-frontend  | 
+logit-lens-frontend  | 
+logit-lens-frontend  |   ROLLDOWN-VITE v7.2.5  ready in 185 ms
+logit-lens-frontend  | 
+logit-lens-frontend  |   ➜  Local:   http://localhost:5173/
+logit-lens-frontend  |   ➜  Network: http://172.19.0.2:5173/
+logit-lens-frontend  | 9:33:11 PM [vite] (client) hmr update /src/App.tsx
+Gracefully Stopping... press Ctrl+C again to force
+ Container logit-lens-frontend  Stopping
+logit-lens-frontend  | npm error path /app
+logit-lens-frontend  | npm error command failed
+logit-lens-frontend  | npm error signal SIGTERM
+logit-lens-frontend  | npm error command sh -c vite --host 0.0.0.0
+logit-lens-frontend  | npm error A complete log of this run can be found in: /root/.npm/_logs/2025-12-10T21_32_09_865Z-debug-0.log
+ Container logit-lens-frontend  Stopped
+logit-lens-frontend exited with code 1
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ docker compose up
+WARN[0000] /home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
+Attaching to logit-lens-frontend
+logit-lens-frontend  | 
+logit-lens-frontend  | > frontend@0.0.0 dev
+logit-lens-frontend  | > vite --host 0.0.0.0
+logit-lens-frontend  | 
+logit-lens-frontend  | 
+logit-lens-frontend  |   ROLLDOWN-VITE v7.2.5  ready in 182 ms
+logit-lens-frontend  | 
+logit-lens-frontend  |   ➜  Local:   http://localhost:5173/
+logit-lens-frontend  |   ➜  Network: http://172.19.0.2:5173/
+Gracefully Stopping... press Ctrl+C again to force
+ Container logit-lens-frontend  Stopping
+logit-lens-frontend  | npm error path /app
+logit-lens-frontend  | npm error command failed
+logit-lens-frontend  | npm error signal SIGTERM
+logit-lens-frontend  | npm error command sh -c vite --host 0.0.0.0
+logit-lens-frontend  | npm error A complete log of this run can be found in: /root/.npm/_logs/2025-12-10T21_33_48_711Z-debug-0.log
+ Container logit-lens-frontend  Stopped
+logit-lens-frontend exited with code 1
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ docker compose up
+WARN[0000] /home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
+Attaching to logit-lens-frontend
+logit-lens-frontend  | 
+logit-lens-frontend  | > frontend@0.0.0 dev
+logit-lens-frontend  | > vite --host 0.0.0.0
+logit-lens-frontend  | 
+logit-lens-frontend  | 
+logit-lens-frontend  |   ROLLDOWN-VITE v7.2.5  ready in 186 ms
+logit-lens-frontend  | 
+logit-lens-frontend  |   ➜  Local:   http://localhost:5173/
+logit-lens-frontend  |   ➜  Network: http://172.19.0.2:5173/
+Gracefully Stopping... press Ctrl+C again to force
+ Container logit-lens-frontend  Stopping
+logit-lens-frontend  | npm error path /app
+logit-lens-frontend  | npm error command failed
+logit-lens-frontend  | npm error signal SIGTERM
+logit-lens-frontend  | npm error command sh -c vite --host 0.0.0.0
+logit-lens-frontend  | npm error A complete log of this run can be found in: /root/.npm/_logs/2025-12-10T21_34_11_840Z-debug-0.log
+ Container logit-lens-frontend  Stopped
+logit-lens-frontend exited with code 1
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ docker compose up
+WARN[0000] /home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
+Attaching to logit-lens-frontend
+logit-lens-frontend  | 
+logit-lens-frontend  | > frontend@0.0.0 dev
+logit-lens-frontend  | > vite --host 0.0.0.0
+logit-lens-frontend  | 
+logit-lens-frontend  | 
+logit-lens-frontend  |   ROLLDOWN-VITE v7.2.5  ready in 186 ms
+logit-lens-frontend  | 
+logit-lens-frontend  |   ➜  Local:   http://localhost:5173/
+logit-lens-frontend  |   ➜  Network: http://172.19.0.2:5173/
+Gracefully Stopping... press Ctrl+C again to force
+ Container logit-lens-frontend  Stopping
+logit-lens-frontend  | npm error path /app
+logit-lens-frontend  | npm error command failed
+logit-lens-frontend  | npm error signal SIGTERM
+logit-lens-frontend  | npm error command sh -c vite --host 0.0.0.0
+logit-lens-frontend  | npm error A complete log of this run can be found in: /root/.npm/_logs/2025-12-10T21_34_52_357Z-debug-0.log
+ Container logit-lens-frontend  Stopped
+logit-lens-frontend exited with code 1
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ docker compose dwn
+Usage:  docker compose [OPTIONS] COMMAND
+
+Define and run multi-container applications with Docker
+
+Options:
+      --all-resources              Include all resources, even those not used by services
+      --ansi string                Control when to print ANSI control characters
+                                   ("never"|"always"|"auto") (default "auto")
+      --compatibility              Run compose in backward compatibility mode
+      --dry-run                    Execute command in dry run mode
+      --env-file stringArray       Specify an alternate environment file
+  -f, --file stringArray           Compose configuration files
+      --parallel int               Control max parallelism, -1 for unlimited (default -1)
+      --profile stringArray        Specify a profile to enable
+      --progress string            Set type of progress output (auto, tty, plain, json, quiet)
+      --project-directory string   Specify an alternate working directory
+                                   (default: the path of the, first specified, Compose file)
+  -p, --project-name string        Project name
+
+Management Commands:
+  bridge      Convert compose files into another model
+
+Commands:
+  attach      Attach local standard input, output, and error streams to a service's running container
+  build       Build or rebuild services
+  commit      Create a new image from a service container's changes
+  config      Parse, resolve and render compose file in canonical format
+  cp          Copy files/folders between a service container and the local filesystem
+  create      Creates containers for a service
+  down        Stop and remove containers, networks
+  events      Receive real time events from containers
+  exec        Execute a command in a running container
+  export      Export a service container's filesystem as a tar archive
+  images      List images used by the created containers
+  kill        Force stop service containers
+  logs        View output from containers
+  ls          List running compose projects
+  pause       Pause services
+  port        Print the public port for a port binding
+  ps          List containers
+  publish     Publish compose application
+  pull        Pull service images
+  push        Push service images
+  restart     Restart service containers
+  rm          Removes stopped service containers
+  run         Run a one-off command on a service
+  scale       Scale services 
+  start       Start services
+  stats       Display a live stream of container(s) resource usage statistics
+  stop        Stop services
+  top         Display the running processes
+  unpause     Unpause services
+  up          Create and start containers
+  version     Show the Docker Compose version information
+  volumes     List volumes
+  wait        Block until containers of all (or specified) services stop.
+  watch       Watch build context for service and rebuild/refresh containers when files are updated
+
+Run 'docker compose COMMAND --help' for more information on a command.
+unknown docker command: "compose dwn"
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ docker compose down
+WARN[0000] /home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
+[+] Running 2/2
+ ✔ Container logit-lens-frontend              Removed                                               0.0s 
+ ✔ Network logit_lens_llama_advanced_default  Remove...                                             0.2s 
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ docker compose up
+WARN[0000] /home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
+[+] Running 2/2
+ ✔ Network logit_lens_llama_advanced_default  Create...                                             0.2s 
+ ✔ Container logit-lens-frontend              Created                                               1.3s 
+Attaching to logit-lens-frontend
+logit-lens-frontend  | 
+logit-lens-frontend  | > frontend@0.0.0 dev
+logit-lens-frontend  | > vite --host 0.0.0.0
+logit-lens-frontend  | 
+logit-lens-frontend  | 
+logit-lens-frontend  |   ROLLDOWN-VITE v7.2.5  ready in 240 ms
+logit-lens-frontend  | 
+logit-lens-frontend  |   ➜  Local:   http://localhost:5173/
+logit-lens-frontend  |   ➜  Network: http://172.19.0.2:5173/
+logit-lens-frontend  | 9:41:37 PM [vite] (client) hmr update /src/App.tsx
+logit-lens-frontend  | 9:41:48 PM [vite] (client) hmr update /src/App.tsx
+logit-lens-frontend  | 9:41:52 PM [vite] (client) hmr update /src/App.tsx
+Gracefully Stopping... press Ctrl+C again to force
+ Container logit-lens-frontend  Stopping
+ Container logit-lens-frontend  Stopped
+
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ ^C
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ docker compose up
+WARN[0000] /home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
+Attaching to logit-lens-frontend
+
+logit-lens-frontend  | 
+logit-lens-frontend  | > frontend@0.0.0 dev
+logit-lens-frontend  | > vite --host 0.0.0.0
+logit-lens-frontend  | 
+logit-lens-frontend  | 
+logit-lens-frontend  |   ROLLDOWN-VITE v7.2.5  ready in 188 ms
+logit-lens-frontend  | 
+logit-lens-frontend  |   ➜  Local:   http://localhost:5173/
+logit-lens-frontend  |   ➜  Network: http://172.19.0.2:5173/
+
+
+w Enable Watch

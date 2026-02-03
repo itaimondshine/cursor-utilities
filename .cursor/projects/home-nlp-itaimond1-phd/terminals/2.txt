@@ -1,0 +1,171 @@
+---
+pid: 3676012
+cwd: /home/nlp/itaimond1
+active_command: git add ~/.cursor
+last_command: git ls
+last_exit_code: 1
+---
+source /home/nlp/itaimond1/phd/.venv/bin/activate
+(base) [itaimond1@dsihead phd]$ source /home/nlp/itaimond1/phd/.venv/bin/activate
+(phd) (base) [itaimond1@dsihead phd]$ ls
+ ablation_models                    dataset.ipynb               reasoning
+ agents_reasoning                   iterpatability              scaling_laws.ipynb
+ baby_llama_control                 logit_lens                 'script copy.ipynb'
+ build_tokenizer_bpe.ipynb          logit_lens_llama_advanced   tokenizers
+ build_tokenizer.ipynb              model                       vocab_scaling
+ build_tokenizer_wordpience.ipynb   n.tokens
+ data                               pyvene
+(phd) (base) [itaimond1@dsihead phd]$ ls
+ ablation_models                    dataset.ipynb               reasoning
+ agents_reasoning                   iterpatability              scaling_laws.ipynb
+ baby_llama_control                 logit_lens                 'script copy.ipynb'
+ build_tokenizer_bpe.ipynb          logit_lens_llama_advanced   tokenizers
+ build_tokenizer.ipynb              model                       vocab_scaling
+ build_tokenizer_wordpience.ipynb   n.tokens
+ data                               pyvene
+(phd) (base) [itaimond1@dsihead phd]$ cd ~/.cursor
+.cursor/        .cursor-server/ 
+(phd) (base) [itaimond1@dsihead phd]$ cd ~/.cursor
+.cursor/        .cursor-server/ 
+(phd) (base) [itaimond1@dsihead phd]$ cd ~/.cursor-server/
+(phd) (base) [itaimond1@dsihead .cursor-server]$ ls
+bin  data  extensions
+(phd) (base) [itaimond1@dsihead .cursor-server]$ cd extensions/
+(phd) (base) [itaimond1@dsihead extensions]$ ls
+anysphere.cursorpyright-1.0.10  ms-toolsai.jupyter-keymap-1.1.2-universal
+extensions.json                 ms-toolsai.jupyter-renderers-1.3.0-universal
+ms-python.python-2023.6.0       ms-toolsai.vscode-jupyter-cell-tags-0.1.9-universal
+ms-toolsai.jupyter-2025.4.1     ms-toolsai.vscode-jupyter-slideshow-0.1.6-universal
+(phd) (base) [itaimond1@dsihead extensions]$ cd ..
+(phd) (base) [itaimond1@dsihead .cursor-server]$ ls
+bin  data  extensions
+(phd) (base) [itaimond1@dsihead .cursor-server]$ cd data/
+(phd) (base) [itaimond1@dsihead data]$ ls
+CachedExtensionVSIXs  CachedProfilesData  logs  Machine  machineid  User
+(phd) (base) [itaimond1@dsihead data]$ cd bi
+bash: cd: bi: No such file or directory
+(phd) (base) [itaimond1@dsihead data]$ cd ..
+(phd) (base) [itaimond1@dsihead .cursor-server]$ cd bin
+(phd) (base) [itaimond1@dsihead bin]$ ls
+linux-x64  multiplex-server
+(phd) (base) [itaimond1@dsihead bin]$ cd multiplex-server/
+(phd) (base) [itaimond1@dsihead multiplex-server]$ ls
+3ce73d09cffc8f33c6d911e972bd0f6dabbe3e26e810844be8060e6b10987db8.js
+(phd) (base) [itaimond1@dsihead multiplex-server]$ cd ..
+(phd) (base) [itaimond1@dsihead bin]$ ls
+linux-x64  multiplex-server
+(phd) (base) [itaimond1@dsihead bin]$ cd linux-x64/
+l(phd) (base) [itaimond1@dsihead linux-x64]$ ls
+20adc1003928b0f1b99305dbaf845656ff81f5d0  cf8353edc265f5e46b798bfb276861d0bf3bf120
+(phd) (base) [itaimond1@dsihead linux-x64]$ cd ..
+(phd) (base) [itaimond1@dsihead bin]$ ls
+linux-x64  multiplex-server
+(phd) (base) [itaimond1@dsihead bin]$ cd ..
+(phd) (base) [itaimond1@dsihead .cursor-server]$ ls
+bin  data  extensions
+(phd) (base) [itaimond1@dsihead .cursor-server]$ cd ..
+(phd) (base) [itaimond1@dsihead ~]$ ls
+'=0.0.7'                             models_agemagician-old
+ 0_100.csv                           models_agemagician_rouge
+ 0_300.csv                           models_mt5-base
+ 100_200.csv                         models_mt5-small
+ 200_300.csv                         morph.py
+ 300_500.csv                         mor.py
+ 500_700.csv                         mT5LongHeSum-base
+ 700_900.csv                         mt5_results.csv
+ 900_1000.csv                        mt5_validation.csv
+ 915_50.csv                          myvenv
+ 950_1000.csv                        newvenv
+ accelerate-example                  nltk_data
+ all_results_20_100.csv              ollama_data
+ all_results.csv                     outputs
+ anaconda3                           phd
+ Anaconda3-2021.05-Linux-x86_64.sh   pycocoevalcap
+ app_ollama                          pythainlp-data
+ bert_score.csv                      pytorch_profiler
+ cabby                               qa
+ caby                                requirements.txt
+ cache                               results
+ decoding                            results_0_500.csv
+ dev                                 results_2000_8000.csv
+'dikta evaluation.ipynb'             results_500_2000.csv
+ eval                                results.csv
+ eval.log                            results_test.csv
+ eval_mt5_new.py                     results_validation.csv
+ eval.py                             RethinkingEval
+ evaluation                          self_local
+ fairseq                             self_motion
+ first_100_rows.csv                  study
+ gnn                                 summarization
+ heb                                 SummEval
+ heb_dataset_eval_100.csv            T5.ipynb
+ heb_dataset_eval.csv                telavivsmall_graph.gpickle
+ heb_dataset_train.csv               telavivsmall_poi.pkl
+ Hebrew-Question-Answering-Dataset   telavivsmall_streets.pkl
+ hebrew_summarizer                   temp
+ HeGel                               tensorflow_datasets
+ HPC_Profiler                        test-ner
+ hugginface                          Thesis
+ include                             tmp
+ labels_1.pkl                        train.sh
+ labels_2.pkl                        Untitled1.ipynb
+ learn                               Untitled2.ipynb
+ llama3                              Untitled3.ipynb
+ logfile.log                         Untitled4.ipynb
+ long-t5                             Untitled5.ipynb
+ metric                              Untitled6.ipynb
+ metric2                             Untitled7.ipynb
+ metric3                             Untitled8.ipynb
+ metrics                             Untitled9.ipynb
+ models                              Untitled.ipynb
+ models_agemagician                  work
+ models_agemagician-base             x
+ models_agemagician_bert             x.txt
+(phd) (base) [itaimond1@dsihead ~]$ ls
+'=0.0.7'                             evaluation                          models_agemagician-old     self_local
+ 0_100.csv                           fairseq                             models_agemagician_rouge   self_motion
+ 0_300.csv                           first_100_rows.csv                  models_mt5-base            study
+ 100_200.csv                         gnn                                 models_mt5-small           summarization
+ 200_300.csv                         heb                                 morph.py                   SummEval
+ 300_500.csv                         heb_dataset_eval_100.csv            mor.py                     T5.ipynb
+ 500_700.csv                         heb_dataset_eval.csv                mT5LongHeSum-base          telavivsmall_graph.gpickle
+ 700_900.csv                         heb_dataset_train.csv               mt5_results.csv            telavivsmall_poi.pkl
+ 900_1000.csv                        Hebrew-Question-Answering-Dataset   mt5_validation.csv         telavivsmall_streets.pkl
+ 915_50.csv                          hebrew_summarizer                   myvenv                     temp
+ 950_1000.csv                        HeGel                               newvenv                    tensorflow_datasets
+ accelerate-example                  HPC_Profiler                        nltk_data                  test-ner
+ all_results_20_100.csv              hugginface                          ollama_data                Thesis
+ all_results.csv                     include                             outputs                    tmp
+ anaconda3                           labels_1.pkl                        phd                        train.sh
+ Anaconda3-2021.05-Linux-x86_64.sh   labels_2.pkl                        pycocoevalcap              Untitled1.ipynb
+ app_ollama                          learn                               pythainlp-data             Untitled2.ipynb
+ bert_score.csv                      llama3                              pytorch_profiler           Untitled3.ipynb
+ cabby                               logfile.log                         qa                         Untitled4.ipynb
+ caby                                long-t5                             requirements.txt           Untitled5.ipynb
+ cache                               metric                              results                    Untitled6.ipynb
+ decoding                            metric2                             results_0_500.csv          Untitled7.ipynb
+ dev                                 metric3                             results_2000_8000.csv      Untitled8.ipynb
+'dikta evaluation.ipynb'             metrics                             results_500_2000.csv       Untitled9.ipynb
+ eval                                models                              results.csv                Untitled.ipynb
+ eval.log                            models_agemagician                  results_test.csv           work
+ eval_mt5_new.py                     models_agemagician-base             results_validation.csv     x
+ eval.py                             models_agemagician_bert             RethinkingEval             x.txt
+(phd) (base) [itaimond1@dsihead ~]$ git init
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint:   git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint:   git branch -m <name>
+Initialized empty Git repository in /home/nlp/itaimond1/.git/
+(phd) (base) [itaimond1@dsihead ~]$ git add ^C
+(phd) (base) [itaimond1@dsihead ~]$ git ls
+git: 'ls' is not a git command. See 'git --help'.
+
+The most similar command is
+        log
+(phd) (base) [itaimond1@dsihead ~]$ git add ~/.cursor

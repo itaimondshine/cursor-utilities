@@ -1,0 +1,24 @@
+---
+pid: 4184918
+cwd: /home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced
+last_command: cursor .
+last_exit_code: 0
+---
+(base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ ls
+analysis_simple.ipynb     docker-compose.yml  frontend  logit_lens.py  model.py     pyproject.toml  README.md     server.py  uv.lock
+attention_visualizations  Dockerfile          images    Makefile       __pycache__  qwen3_model.py  saved_states  tests
+(base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ ls
+analysis_simple.ipynb     docker-compose.yml  frontend  logit_lens.py  model.py     pyproject.toml  README.md     server.py  uv.lock
+attention_visualizations  Dockerfile          images    Makefile       __pycache__  qwen3_model.py  saved_states  tests
+(base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ uv run uvicorn server:app --reload --port 8000
+warning: Ignoring existing virtual environment linked to non-existent Python interpreter: .venv/bin/python3 -> python
+Using CPython 3.12.11
+error: failed to remove file `/home/nlp/itaimond1/phd/logit_lens_llama_advanced/.venv/CACHEDIR.TAG`: Permission denied (os error 13)
+(base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ ls
+analysis_simple.ipynb     docker-compose.yml  frontend  logit_lens.py  model.py     pyproject.toml  README.md     server.py  uv.lock
+attention_visualizations  Dockerfile          images    Makefile       __pycache__  qwen3_model.py  saved_states  tests
+(base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ cd ../logit_lens/logit_lens_llama_advanced/
+(base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ cusor .
+bash: cusor: command not found...
+(base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ cursor .
+(base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$

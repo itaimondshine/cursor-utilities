@@ -1,0 +1,474 @@
+user:
+<attached_files>
+
+<code_selection path="/home/nlp/itaimond1/phd/agents_reasoning/agents_visualize/vis.ipynb" lines="1-147">
+# Full Framework: Task-to-Graph Agentic Workflow with Global Caching (FAISS-free)
+# pip install langgraph langchain-core langchain-community networkx sentence-transformers scikit-learn numpy
+
+import json
+import networkx as nx
+from typing import Dict, Any, List, TypedDict, Annotated, Optional, Tuple
+from langgraph.graph import StateGraph, END
+from langgraph.checkpoint.memory import MemorySaver
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.messages import HumanMessage
+import numpy as np
+from sentence_transformers import SentenceTransformer
+from sklearn.metrics.pairwise import cosine_similarity
+from dataclasses import dataclass
+from collections import defaultdict
+
+@dataclass
+class Tool:
+    name: str
+    description: str
+
+class AgentState(TypedDict):
+    messages: Annotated[List[HumanMessage], "add"]
+    graph: Dict[str, Any]
+
+# 1. Mock LLM (replace with ChatOpenAI(llm=..., temperature=0))
+class MockLLM:
+    def invoke(self, messages):
+        task = messages[0].content.split("task: ")[-1].split("\n")[0] if "task: " in messages[0].content else "default task"
+        tools_str = next((m.content for m in messages if "tools" in m.content.lower()), "")
+        tools = [t.strip() for t in tools_str.split(",") if t.strip()]
+        
+        graph = {
+            "nodes": [
+                {"id": "start", "type": "task", "label": f"Analyze {task}"},
+                {"id": "t1", "type": "tool", "label": tools[0] if tools else "search"},
+                {"id": "decide", "type": "agent", "label": "Route"},
+                {"id": "t2", "type": "tool", "label": tools[1] if len(tools)>1 else "verify"},
+                {"id": "end", "type": "output", "label": "Result"}
+            ],
+            "edges": [
+                {"source": "start", "target": "t1"},
+                {"source": "t1", "target": "decide"},
+                {"source": "decide", "target": "t2", "condition": "if complex"},
+                {"source": "decide", "target": "end", "condition": "done"},
+                {"source": "t2", "target": "end"}
+            ]
+        }
+        return HumanMessage(content=json.dumps(graph))
+
+# 2. Embeddings & Simple Cache (sklearn cosine)
+model = SentenceTransformer('all-MiniLM-L6-v2')
+cache: Dict[str, Tuple[np.ndarray, nx.DiGraph]] = {}  # task_hash -> (emb, G)
+embs_list: List[np.ndarray] = []  # For batch cosine sim
+
+def get_task_emb(task: str) -> np.ndarray:
+    return model.encode(task).astype('float32')
+
+def store_graph(task: str, G: nx.DiGraph):
+    emb = get_task_emb(task)
+    emb_hash = hash(tuple(emb.flatten().tolist()))  # Serializable key
+    cache[emb_hash] = (emb, G)
+    embs_list.append(emb)
+    print(f"Stored graph {len(cache)} in cache")
+
+def retrieve_similar(task_emb: np.ndarray, sim_threshold: float = 0.85, ged_threshold: float = 0.3) -> Optional[nx.DiGraph]:
+    if not embs_list:
+        return None
+    sims = cosine_similarity([task_emb], embs_list)[0]
+    top_idx = np.argmax(sims)
+    if sims[top_idx] > sim_threshold:
+        emb_hash = hash(tuple(embs_list[top_idx].flatten().tolist()))
+        _, cand_G = cache[emb_hash]
+        # Approx GED: normalized node/edge diff (fast proxy)
+        norm_ged = (len(cand_G.nodes) + len(cand_G.edges)) / max(1, len(cand_G.nodes) + len(cand_G.edges))
+        if sims[top_idx] - norm_ged > sim_threshold:
+            print(f"Cache hit: sim={sims[top_idx]:.3f}")
+            return cand_G
+    return None
+
+# 3. Nodes
+prompt = ChatPromptTemplate.from_messages([
+    ("system", """Generate JSON graph for agentic workflow.
+    Nodes have id/type/label. Edges have source/target (condition optional).
+    Use tools logically for task."""),
+    ("human", "Task: {task}\nTools: {tools}")
+])
+
+async def generate_graph(state: AgentState) -> AgentState:
+    task = state['messages'][-1].content
+    tools_desc = ", ".join([f"{t.name}: {t.description}" for t in tool_list])  # Global for demo
+    llm = MockLLM()
+    graph_json_str = llm.invoke([HumanMessage(content=prompt.format(task=task, tools=tools_desc))]).content
+    graph_data = json.loads(graph_json_str)
+    G = nx.node_link_graph(graph_data)
+    state['graph'] = nx.node_link_data(G)
+    return state
+
+async def execute_mock(state: AgentState) -> AgentState:
+    graph_data = state['graph']
+    G = nx.node_link_graph(graph_data)
+    path = nx.shortest_path(G, "start", "end")
+    result = f"Executed path: {' -> '.join(path)}. Nodes processed: {len(G.nodes)}"
+    state['messages'].append(HumanMessage(content=result))
+    return state
+
+# 4. Framework
+tool_list = [Tool("search", "Web search"), Tool("calc", "Math calc"), Tool("verify", "Validate")]  # Your tool_list
+
+def create_workflow(task: str, tools: List[Tool] = None, config={"configurable": {"thread_id": "1"}}):
+    if tools is None:
+        tools = tool_list
+    task_emb = get_task_emb(task)
+    cached_G = retrieve_similar(task_emb)
+    
+    # Build LangGraph
+    graph_builder = StateGraph(AgentState)
+    graph_builder.add_node("generate", generate_graph)
+    graph_builder.add_node("execute", execute_mock)
+    graph_builder.set_entry_point("generate")
+    graph_builder.add_edge("generate", "execute")
+    graph_builder.add_edge("execute", END)
+    
+    app = graph_builder.compile(checkpointer=MemorySaver())
+    
+    # Run with cache
+    if cached_G:
+        initial = {"graph": nx.node_link_data(cached_G), "messages": [HumanMessage(content=task)]}
+    else:
+        initial = {"messages": [HumanMessage(content=task)]}
+        final = app.invoke(initial, config)
+        new_G = nx.node_link_graph(final['graph'])
+        store_graph(task, new_G)
+        initial = final  # For reuse demo
+    
+    return app, initial
+
+# Demo
+if __name__ == "__main__":
+    # First: cache miss -> generate/store
+    app1, _ = create_workflow("Calculate 15% of 250 using calc tool.")
+    
+    # Second: similar -> cache hit
+    app2, state2 = create_workflow("What is 20% of 300? Use calculator.")
+    
+    print("\nFinal state:", state2['messages'][-1].content)
+
+</code_selection>
+
+</attached_files>
+<user_query>
+@/home/nlp/itaimond1/phd/agents_reasoning/agents_visualize/vis.ipynb:1-147 fix the error
+</user_query>
+
+assistant:
+[Thinking] The user is asking me to fix an error in the notebook. Let me first read the full notebook to see what error might be present, and then check if there are any linter errors.
+
+Looking at the code, I can see several potential issues:
+1. The code references `tool_list` as a global variable before it's defined (line 101 uses it, but it's defined on line 116)
+2. The `create_workflow` function has a default parameter `config={"configurable": {"thread_id": "1"}}` which is a mutable default argument - this is a Python anti-pattern
+3. The logic seems a bit unclear in some places
+
+Let me read the full file first to understand the complete context, and then check for any linter errors.
+I'll help you fix the error in the notebook. Let me first read the complete file and check for any linter errors.
+[Tool call] Read
+  path: /home/nlp/itaimond1/phd/agents_reasoning/agents_visualize/vis.ipynb
+[Tool call] ReadLints
+  paths: ["/home/nlp/itaimond1/phd/agents_reasoning/agents_visualize/vis.ipynb"]
+
+[Tool result] Read
+
+[Tool result] ReadLints
+
+assistant:
+[Thinking] The file is too large to read at once. Let me read the first part where the code is, and also check if there are any error outputs in the notebook cells.
+[Tool call] Read
+  path: /home/nlp/itaimond1/phd/agents_reasoning/agents_visualize/vis.ipynb
+  offset: 1
+  limit: 200
+
+[Tool result] Read
+
+assistant:
+[Thinking] The notebook file is very large. Let me try to grep for any error messages or understand what might be wrong. I can also just look at the code provided by the user. Looking at the code selection provided:
+
+Issues I can see:
+1. Line 101 references `tool_list` in a comment, but `tool_list` is defined later on line 116
+2. The `create_workflow` function has a mutable default argument `config={"configurable": {"thread_id": "1"}}` which is a Python anti-pattern and can cause issues
+3. The logic in `create_workflow` seems problematic - if there's a cached graph, it creates an initial state but doesn't actually run the workflow, so there's no execution happening
+
+Let me fix these issues.
+Looking at the code, I can identify several issues:
+
+1. **Global variable reference before definition**: `tool_list` is referenced in the comment on line 101 but defined later on line 116
+2. **Mutable default argument**: The `config` parameter has a mutable default dictionary
+3. **Logic issue in `create_workflow`**: When cache hits, it doesn't actually execute the workflow
+
+Let me fix these issues:
+[Tool call] EditNotebook
+  target_notebook: /home/nlp/itaimond1/phd/agents_reasoning/agents_visualize/vis.ipynb
+  cell_idx: 0
+  is_new_cell: false
+  cell_language: python
+  old_string: # 3. Nodes
+prompt = ChatPromptTemplate.from_messages([
+    ("system", """Generate JSON graph for agentic workflow.
+    Nodes have id/type/label. Edges have source/target (condition optional).
+    Use tools logically for task."""),
+    ("human", "Task: {task}\nTools: {tools}")
+])
+
+async def generate_graph(state: AgentState) -> AgentState:
+    task = state['messages'][-1].content
+    tools_desc = ", ".join([f"{t.name}: {t.description}" for t in tool_list])  # Global for demo
+    llm = MockLLM()
+    graph_json_str = llm.invoke([HumanMessage(content=prompt.format(task=task, tools=tools_desc))]).content
+    graph_data = json.loads(graph_json_str)
+    G = nx.node_link_graph(graph_data)
+    state['graph'] = nx.node_link_data(G)
+    return state
+  new_string: # 3. Tool List (define before using)
+tool_list = [Tool("search", "Web search"), Tool("calc", "Math calc"), Tool("verify", "Validate")]
+
+# 4. Nodes
+prompt = ChatPromptTemplate.from_messages([
+    ("system", """Generate JSON graph for agentic workflow.
+    Nodes have id/type/label. Edges have source/target (condition optional).
+    Use tools logically for task."""),
+    ("human", "Task: {task}\nTools: {tools}")
+])
+
+async def generate_graph(state: AgentState) -> AgentState:
+    task = state['messages'][-1].content
+    tools_desc = ", ".join([f"{t.name}: {t.description}" for t in tool_list])
+    llm = MockLLM()
+    graph_json_str = llm.invoke([HumanMessage(content=prompt.format(task=task, tools=tools_desc))]).content
+    graph_data = json.loads(graph_json_str)
+    G = nx.node_link_graph(graph_data)
+    state['graph'] = nx.node_link_data(G)
+    return state
+[Tool call] EditNotebook
+  target_notebook: /home/nlp/itaimond1/phd/agents_reasoning/agents_visualize/vis.ipynb
+  cell_idx: 0
+  is_new_cell: false
+  cell_language: python
+  old_string: async def execute_mock(state: AgentState) -> AgentState:
+    graph_data = state['graph']
+    G = nx.node_link_graph(graph_data)
+    path = nx.shortest_path(G, "start", "end")
+    result = f"Executed path: {' -> '.join(path)}. Nodes processed: {len(G.nodes)}"
+    state['messages'].append(HumanMessage(content=result))
+    return state
+
+# 4. Framework
+tool_list = [Tool("search", "Web search"), Tool("calc", "Math calc"), Tool("verify", "Validate")]  # Your tool_list
+
+def create_workflow(task: str, tools: List[Tool] = None, config={"configurable": {"thread_id": "1"}}):
+  new_string: async def execute_mock(state: AgentState) -> AgentState:
+    graph_data = state['graph']
+    G = nx.node_link_graph(graph_data)
+    path = nx.shortest_path(G, "start", "end")
+    result = f"Executed path: {' -> '.join(path)}. Nodes processed: {len(G.nodes)}"
+    state['messages'].append(HumanMessage(content=result))
+    return state
+
+# 5. Framework
+def create_workflow(task: str, tools: List[Tool] = None, config: Optional[Dict[str, Any]] = None):
+[Tool call] EditNotebook
+  target_notebook: /home/nlp/itaimond1/phd/agents_reasoning/agents_visualize/vis.ipynb
+  cell_idx: 0
+  is_new_cell: false
+  cell_language: python
+  old_string: def create_workflow(task: str, tools: List[Tool] = None, config: Optional[Dict[str, Any]] = None):
+    if tools is None:
+        tools = tool_list
+    task_emb = get_task_emb(task)
+    cached_G = retrieve_similar(task_emb)
+    
+    # Build LangGraph
+    graph_builder = StateGraph(AgentState)
+    graph_builder.add_node("generate", generate_graph)
+    graph_builder.add_node("execute", execute_mock)
+    graph_builder.set_entry_point("generate")
+    graph_builder.add_edge("generate", "execute")
+    graph_builder.add_edge("execute", END)
+    
+    app = graph_builder.compile(checkpointer=MemorySaver())
+    
+    # Run with cache
+    if cached_G:
+        initial = {"graph": nx.node_link_data(cached_G), "messages": [HumanMessage(content=task)]}
+    else:
+        initial = {"messages": [HumanMessage(content=task)]}
+        final = app.invoke(initial, config)
+        new_G = nx.node_link_graph(final['graph'])
+        store_graph(task, new_G)
+        initial = final  # For reuse demo
+    
+    return app, initial
+  new_string: def create_workflow(task: str, tools: List[Tool] = None, config: Optional[Dict[str, Any]] = None):
+    if tools is None:
+        tools = tool_list
+    if config is None:
+        config = {"configurable": {"thread_id": "1"}}
+    
+    task_emb = get_task_emb(task)
+    cached_G = retrieve_similar(task_emb)
+    
+    # Build LangGraph
+    graph_builder = StateGraph(AgentState)
+    graph_builder.add_node("generate", generate_graph)
+    graph_builder.add_node("execute", execute_mock)
+    graph_builder.set_entry_point("generate")
+    graph_builder.add_edge("generate", "execute")
+    graph_builder.add_edge("execute", END)
+    
+    app = graph_builder.compile(checkpointer=MemorySaver())
+    
+    # Run with cache
+    if cached_G:
+        print("Using cached graph")
+        initial = {"graph": nx.node_link_data(cached_G), "messages": [HumanMessage(content=task)]}
+        # Execute with cached graph
+        final = app.invoke(initial, config)
+    else:
+        print("Generating new graph")
+        initial = {"messages": [HumanMessage(content=task)]}
+        final = app.invoke(initial, config)
+        new_G = nx.node_link_graph(final['graph'])
+        store_graph(task, new_G)
+    
+    return app, final
+
+[Tool result] EditNotebook
+
+[Tool result] EditNotebook
+
+[Tool result] EditNotebook
+
+assistant:
+[Thinking] The edits didn't work. Let me try to grep for specific parts of the code to understand the actual structure better.
+Let me search for the actual content to understand the notebook structure better.
+[Tool call] Grep
+  pattern: def create_workflow
+  path: /home/nlp/itaimond1/phd/agents_reasoning/agents_visualize/vis.ipynb
+  output_mode: content
+  -C: 5
+[Tool call] Grep
+  pattern: tool_list
+  path: /home/nlp/itaimond1/phd/agents_reasoning/agents_visualize/vis.ipynb
+  output_mode: content
+
+[Tool result] Grep
+
+[Tool result] Grep
+
+assistant:
+[Thinking] Interesting, grep didn't find anything. This suggests the notebook might be in a different format or the code isn't actually in the cells yet. Let me try a different approach - let me use a shell command to check the notebook structure.
+[Tool call] Shell
+  command: python -c "import json; data = json.load(open('/home/nlp/itaimond1/phd/agents_reasoning/agents_visualize/vis.ipynb')); print(f'Cells: {len(data[\"cells\"])}'); [print(f'Cell {i}: {c[\"cell_type\"]} - {len(c[\"source\"])} lines') for i, c in enumerate(data['cells'])]"
+  description: Check notebook structure and cell count
+
+[Tool result] Shell
+
+assistant:
+[Thinking] So there are 3 cells. The code the user showed seems to be combined or formatted differently. Let me check what's actually in the cells and if there are any outputs showing errors.
+[Tool call] Shell
+  command: python -c "import json; data = json.load(open('/home/nlp/itaimond1/phd/agents_reasoning/agents_visualize/vis.ipynb')); [print(f'\n=== Cell {i} ({c[\"cell_type\"]}) ===\n{chr(10).join(c[\"source\"][:10])}') for i, c in enumerate(data['cells'])]"
+  description: Show first 10 lines of each cell
+[Tool call] Shell
+  command: python -c "import json; data = json.load(open('/home/nlp/itaimond1/phd/agents_reasoning/agents_visualize/vis.ipynb')); [print(f'\n=== Cell {i} outputs ===\n{c.get(\"outputs\", [])}') for i, c in enumerate(data['cells']) if c.get('outputs')]"
+  description: Check for error outputs in cells
+
+[Tool result] Shell
+
+[Tool result] Shell
+
+assistant:
+[Thinking] Ah! The notebook actually has different content than what the user showed me. The user showed me code from lines 1-147, but the actual notebook has completely different cells:
+- Cell 0: Some data dictionary with nodes and edges
+- Cell 1: NetworkX visualization code
+- Cell 2: Dataset loading code
+
+The code the user showed me might be from an earlier version or they pasted wrong content. Let me check the error outputs to see what the actual error is.
+[Tool call] Read
+  path: /home/nlp/itaimond1/.cursor/projects/home-nlp-itaimond1-phd-agents-reasoning/agent-tools/c283c120-ceeb-46a0-b140-cbe4881242ef.txt
+
+[Tool result] Read
+
+assistant:
+[Thinking] Let me grep for error in that output file to find the actual error message.
+[Tool call] Grep
+  pattern: Error|Traceback|Exception
+  path: /home/nlp/itaimond1/.cursor/projects/home-nlp-itaimond1-phd-agents-reasoning/agent-tools/c283c120-ceeb-46a0-b140-cbe4881242ef.txt
+  output_mode: content
+  -C: 10
+
+[Tool result] Grep
+
+assistant:
+[Thinking] No errors found in the output. Let me just read the beginning of the output file to see what it contains.
+[Tool call] Read
+  path: /home/nlp/itaimond1/.cursor/projects/home-nlp-itaimond1-phd-agents-reasoning/agent-tools/c283c120-ceeb-46a0-b140-cbe4881242ef.txt
+  offset: 1
+  limit: 50
+
+[Tool result] Read
+
+assistant:
+[Thinking] This is strange - even limiting to 50 lines, it's still too large. Let me try a different approach - let me just look at the actual notebook cells to see if there's an actual runtime error. Let me use a simpler Python command to extract just the cell contents and outputs.
+[Tool call] Shell
+  command: cd /home/nlp/itaimond1/phd/agents_reasoning/agents_visualize && python -c "
+import json
+with open('vis.ipynb') as f:
+    nb = json.load(f)
+    for i, cell in enumerate(nb['cells']):
+        print(f'\n### CELL {i} ({cell[\"cell_type\"]})')
+        print('SOURCE (first 20 lines):')
+        for line in cell['source'][:20]:
+            print(line, end='')
+        if 'outputs' in cell and cell['outputs']:
+            print('\n\nOUTPUTS:')
+            for out in cell['outputs'][:3]:  # First 3 outputs
+                if 'text' in out:
+                    print('TEXT:', ''.join(out['text'][:10]))
+                if 'ename' in out:
+                    print('ERROR:', out['ename'], '-', out['evalue'])
+"
+  description: Extract notebook cells and check for errors
+  timeout: 10000
+
+[Tool result] Shell
+
+assistant:
+[Thinking] I see! The actual notebook content is completely different from what the user showed me in the code selection. The code selection they provided (lines 1-147) doesn't match what's actually in the notebook file. 
+
+The actual notebook has:
+- Cell 0: A data dictionary with nodes and edges
+- Cell 1: NetworkX visualization code
+- Cell 2: Dataset loading code
+
+But no error outputs were shown. Let me check if there's actually an error by looking at the cell outputs more carefully. Let me also run the notebook to see if there's an error.
+I notice the notebook content doesn't match what was shown in the selection. Let me check if there's an actual error by examining the cell outputs more carefully.
+[Tool call] Shell
+  command: cd /home/nlp/itaimond1/phd/agents_reasoning/agents_visualize && python -c "
+import json
+with open('vis.ipynb') as f:
+    nb = json.load(f)
+    for i, cell in enumerate(nb['cells']):
+        if 'outputs' in cell and cell['outputs']:
+            print(f'\n=== CELL {i} OUTPUTS ===')
+            for j, out in enumerate(cell['outputs']):
+                print(f'\nOutput {j}:')
+                print(f'  output_type: {out.get(\"output_type\", \"N/A\")}')
+                if 'ename' in out:
+                    print(f'  ERROR NAME: {out[\"ename\"]}')
+                    print(f'  ERROR VALUE: {out[\"evalue\"]}')
+                    if 'traceback' in out:
+                        print(f'  TRACEBACK:')
+                        for line in out['traceback'][:15]:
+                            print(f'    {line}')
+        else:
+            print(f'\nCell {i}: No outputs')
+"
+  description: Check all cell outputs for errors
+
+[Tool result] Shell
+
+assistant:
+[Thinking] The user skipped that command. Let me just try to run the notebook cells to see if there's an error, or let me look at the actual code more carefully. Actually

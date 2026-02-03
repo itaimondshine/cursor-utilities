@@ -1,0 +1,63 @@
+---
+pid: 1912210
+cwd: /home/nlp/itaimond1/phd/reasoning
+last_command: nvidia-smi
+last_exit_code: 0
+---
+source /home/nlp/itaimond1/phd/reasoning/.venv/bin/activate
+(base) [itaimond1@dsinlp01 reasoning]$ source /home/nlp/itaimond1/phd/reasoning/.venv/bin/activate
+(reasoning) (base) [itaimond1@dsinlp01 reasoning]$ nvidia-smi 
+Sat Jan 24 21:39:43 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 565.57.01              Driver Version: 565.57.01      CUDA Version: 12.7     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-80GB          Off |   00000000:0E:00.0 Off |                    0 |
+| N/A   56C    P0            324W /  400W |   55425MiB /  81920MiB |    100%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA A100-SXM4-80GB          Off |   00000000:13:00.0 Off |                    0 |
+| N/A   55C    P0            422W /  400W |   52691MiB /  81920MiB |    100%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   2  NVIDIA A100-SXM4-80GB          Off |   00000000:49:00.0 Off |                    0 |
+| N/A   29C    P0             79W /  400W |   24515MiB /  81920MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   3  NVIDIA A100-SXM4-80GB          Off |   00000000:4F:00.0 Off |                    0 |
+| N/A   30C    P0             71W /  400W |       4MiB /  81920MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   4  NVIDIA A100-SXM4-80GB          Off |   00000000:91:00.0 Off |                    0 |
+| N/A   37C    P0             73W /  400W |       4MiB /  81920MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   5  NVIDIA A100-SXM4-80GB          Off |   00000000:97:00.0 Off |                    0 |
+| N/A   47C    P0            378W /  400W |   78461MiB /  81920MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   6  NVIDIA A100-SXM4-80GB          Off |   00000000:CD:00.0 Off |                    0 |
+| N/A   54C    P0            333W /  400W |   78731MiB /  81920MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   7  NVIDIA A100-SXM4-80GB          Off |   00000000:D2:00.0 Off |                    0 |
+| N/A   60C    P0            386W /  400W |   77365MiB /  81920MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI        PID   Type   Process name                              GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A   1907819      C   ...an/.conda/envs/py312/bin/python3.12      55416MiB |
+|    1   N/A  N/A   1907820      C   ...an/.conda/envs/py312/bin/python3.12      52682MiB |
+|    2   N/A  N/A   2623566      C   python                                      24506MiB |
+|    5   N/A  N/A   3734520      C   .../omerg/venvs/yiddish310/bin/python3      78452MiB |
+|    6   N/A  N/A   3734521      C   .../omerg/venvs/yiddish310/bin/python3      78722MiB |
+|    7   N/A  N/A   3734522      C   .../omerg/venvs/yiddish310/bin/python3      77356MiB |
++-----------------------------------------------------------------------------------------+
+(reasoning) (base) [itaimond1@dsinlp01 reasoning]$

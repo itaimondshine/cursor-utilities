@@ -1,0 +1,44 @@
+---
+pid: 69269
+cwd: /Users/itaimondshine/.cursor/extensions/anysphere.remote-ssh-1.0.38
+---
+ *  This shell is running on your local machine, NOT on the connected remote machine 
+
+cat "/var/folders/l4/56fr43r95l9260jl0_wsnyfh0000gn/T/cursor_remote_install_400731a5-3430-4df7-8dd9-8f17f3b99dd4.sh" | ssh -T -D 50565 dsihead bash --login -c bash; echo "Exit code: $?. Finished running command."
+sh-3.2$ cat "/var/folders/l4/56fr43r95l9260jl0_wsnyfh0000gn/T/cursor_remote_install_400731a5-3430-4df7-8dd9-8f17f3b99dd4.sh" | ssh -T -D 50565 dsihead bash --login -c bash; echo "Exit code: $?. Finished running command."
+Configuring Cursor Server on Remote
+Using TMP_DIR: /run/user/30473
+Locking /run/user/30473/cursor-remote-lock.bec164e0998d1c59083c5cba49fa113a
+Server script already installed in /home/nlp/itaimond1/.cursor-server/bin/linux-x64/cf8353edc265f5e46b798bfb276861d0bf3bf120/bin/cursor-server
+Checking node executable
+v20.18.2
+Checking for running multiplex server: /home/nlp/itaimond1/.cursor-server/bin/multiplex-server/3ce73d09cffc8f33c6d911e972bd0f6dabbe3e26e810844be8060e6b10987db8.js
+Running multiplex server: 3674721 /home/nlp/itaimond1/.cursor-server/bin/linux-x64/cf8353edc265f5e46b798bfb276861d0bf3bf120/node /home/nlp/itaimond1/.cursor-server/bin/multiplex-server/3ce73d09cffc8f33c6d911e972bd0f6dabbe3e26e810844be8060e6b10987db8.js 20aa18e7-2f89-49f8-8727-cc713ad2e3ce 0
+Multiplex server script is already running /home/nlp/itaimond1/.cursor-server/bin/multiplex-server/3ce73d09cffc8f33c6d911e972bd0f6dabbe3e26e810844be8060e6b10987db8.js. Running processes are 3674721 /home/nlp/itaimond1/.cursor-server/bin/linux-x64/cf8353edc265f5e46b798bfb276861d0bf3bf120/node /home/nlp/itaimond1/.cursor-server/bin/multiplex-server/3ce73d09cffc8f33c6d911e972bd0f6dabbe3e26e810844be8060e6b10987db8.js 20aa18e7-2f89-49f8-8727-cc713ad2e3ce 0
+Reading multiplex server token file /run/user/30473/cursor-remote-multiplex.token.bec164e0998d1c59083c5cba49fa113a.3ce73d09cffc8f33c6d911e972bd0f6dabbe3e26e810844be8060e6b10987db8
+Multiplex server token file found
+Reading multiplex server log file /run/user/30473/cursor-remote-multiplex.log.bec164e0998d1c59083c5cba49fa113a.3ce73d09cffc8f33c6d911e972bd0f6dabbe3e26e810844be8060e6b10987db8
+Checking for code servers
+Code server script is already running /home/nlp/itaimond1/.cursor-server/bin/linux-x64/cf8353edc265f5e46b798bfb276861d0bf3bf120/bin/cursor-server. Running processes are 3674753 sh /home/nlp/itaimond1/.cursor-server/bin/linux-x64/cf8353edc265f5e46b798bfb276861d0bf3bf120/bin/cursor-server --start-server --host=127.0.0.1 --port 0 --connection-token-file /run/user/30473/cursor-remote-code.token.bec164e0998d1c59083c5cba49fa113a --telemetry-level off --enable-remote-auto-shutdown --accept-server-license-terms
+Code server log file is /run/user/30473/cursor-remote-code.log.bec164e0998d1c59083c5cba49fa113a
+4ca26df6c673a4d9aa13a480: start
+exitCode==0==
+nodeExecutable==/home/nlp/itaimond1/.cursor-server/bin/linux-x64/cf8353edc265f5e46b798bfb276861d0bf3bf120/node==
+errorMessage====
+isFatalError==false==
+multiplexListeningOn==42619==
+multiplexConnectionToken==20aa18e7-2f89-49f8-8727-cc713ad2e3ce==
+codeListeningOn==34719==
+codeConnectionToken==e5222a61-62c8-4c52-a6ee-d8fdaf73a344==
+detectedPlatform==linux==
+arch==x64==
+SSH_AUTH_SOCK====
+DISPLAY====
+4ca26df6c673a4d9aa13a480: end
+Unlocking /run/user/30473/cursor-remote-lock.bec164e0998d1c59083c5cba49fa113a
+ 
+***********************************************************************
+* This terminal is used to establish and maintain the SSH connection. *
+* Closing this terminal will terminate the connection and disconnect  *
+* Cursor from the remote server.                                      *
+***********************************************************************

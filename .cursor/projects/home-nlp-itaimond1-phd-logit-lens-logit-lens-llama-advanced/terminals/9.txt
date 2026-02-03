@@ -1,0 +1,9 @@
+---
+pid: 150619
+cwd: /home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced
+last_command: source /home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced/.venv/bin/activate
+last_exit_code: 0
+---
+source /home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced/.venv/bin/activate
+(base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ source /home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced/.venv/bin/activate
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$

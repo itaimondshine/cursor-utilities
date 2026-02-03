@@ -1,0 +1,443 @@
+---
+pid: 4193099
+cwd: /home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced
+active_command: |
+  uv run uvicorn server:app --reload --port 8000
+last_command: |
+  uv run uvicorn server:app --reload --port 8000
+last_exit_code: 0
+---
+source /home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced/.venv/bin/activate
+(base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ source /home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced/.venv/bin/activate
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ uv run uvicorn server:app --reload --port 8000
+INFO:     Will watch for changes in these directories: ['/home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [4193233] using StatReload
+INFO:     Started server process [4193235]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:36152 - "GET /model_status HTTP/1.1" 200 OK
+Loading meta-llama/Llama-3.2-1B...
+INFO:     127.0.0.1:36154 - "GET /model_status HTTP/1.1" 200 OK
+Using model class: LlamaModel
+Loading weights from meta-llama/Llama-3.2-1B...
+`torch_dtype` is deprecated! Use `dtype` instead!
+INFO:     127.0.0.1:36152 - "POST /load_model HTTP/1.1" 200 OK
+Unloading previous model...
+Loading meta-llama/Llama-3-8B-Instruct...
+INFO:     127.0.0.1:36152 - "POST /load_model HTTP/1.1" 500 Internal Server Error
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [4193235]
+^C^C^C^CINFO:     Stopping reloader process [4193233]
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ ^C
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ ^C
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ uv run uvicorn server:app --reload --port 8000
+INFO:     Will watch for changes in these directories: ['/home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [2583] using StatReload
+INFO:     Started server process [2594]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2594]
+^CException ignored in atexit callback: <bound method finalize._exitfunc of <class 'weakref.finalize'>>
+Traceback (most recent call last):
+  File "/home/nlp/itaimond1/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/weakref.py", line 666, in _exitfunc
+    f()
+  File "/home/nlp/itaimond1/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced/.venv/lib/python3.12/site-packages/torch/library.py", line 462, in _del_library
+    m.reset()
+KeyboardInterrupt: 
+^C^C^C^C^C^Z
+[1]+  Stopped                 uv run uvicorn server:app --reload --port 8000
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ ^C
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ ^C
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ uv run uvicorn server:app --reload --port 8000
+INFO:     Will watch for changes in these directories: ['/home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced']
+ERROR:    [Errno 98] Address already in use
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ ^C
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ ^C
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ uv run uvicorn server:app --reload --port 8000
+INFO:     Will watch for changes in these directories: ['/home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced']
+ERROR:    [Errno 98] Address already in use
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ ps aux | grep 8000
+itaimon+    2580  0.0  0.0 224844 46688 pts/71   Tl   22:01   0:00 uv run uvicorn server:app --reload --port 8000
+itaimon+    2583 31.1  0.0 283312 47104 pts/71   T    22:01   0:13 /home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced/.venv/bin/python /home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced/.venv/bin/uvicorn server:app --reload --port 8000
+itaimon+    4515  0.0  0.0 221804  2048 pts/71   S+   22:02   0:00 grep --color=auto 8000
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ kill -9 4515
+bash: kill: (4515) - No such process
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ kill -9 221804
+bash: kill: (221804) - No such process
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ uv run uvicorn server:app --reload --port 8000
+INFO:     Will watch for changes in these directories: ['/home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced']
+ERROR:    [Errno 98] Address already in use
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ lsof -i
+COMMAND     PID      USER   FD   TYPE    DEVICE SIZE/OFF NODE NAME
+uvicorn    2583 itaimond1    4u  IPv4 212977061      0t0  TCP localhost.localdomain:irdmi (LISTEN)
+node    3946332 itaimond1   19u  IPv4 211860004      0t0  TCP localhost.localdomain:43451 (LISTEN)
+node    3946376 itaimond1   19u  IPv4 211845620      0t0  TCP localhost.localdomain:37727 (LISTEN)
+node    3946376 itaimond1   41u  IPv4 212732097      0t0  TCP localhost.localdomain:37727->localhost.localdomain:60944 (ESTABLISHED)
+node    4150151 itaimond1   26u  IPv4 212732098      0t0  TCP localhost.localdomain:37727->localhost.localdomain:60950 (ESTABLISHED)
+node    4150151 itaimond1   38u  IPv4 212938374      0t0  TCP dsinlp01.local.biu.ac.il:47190->ec2-52-206-52-184.compute-1.amazonaws.com:https (ESTABLISHED)
+node    4150151 itaimond1   51u  IPv4 212776476      0t0  TCP localhost.localdomain:45715 (LISTEN)
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ lsof -i:8000
+COMMAND  PID      USER   FD   TYPE    DEVICE SIZE/OFF NODE NAME
+uvicorn 2583 itaimond1    4u  IPv4 212977061      0t0  TCP localhost.localdomain:irdmi (LISTEN)
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ kill -9 2583
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ uv run uvicorn server:app --reload --port 8000
+INFO:     Will watch for changes in these directories: ['/home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [5295] using StatReload
+INFO:     Started server process [5299]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [5299]
+INFO:     Stopping reloader process [5295]
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ uv run uvicorn server:app --reload --port 8000
+INFO:     Will watch for changes in these directories: ['/home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [7582] using StatReload
+INFO:     Started server process [7586]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:60056 - "GET /model_status HTTP/1.1" 200 OK
+Loading meta-llama/Llama-3.2-1B...
+INFO:     127.0.0.1:60062 - "GET /model_status HTTP/1.1" 200 OK
+Using model class: LlamaModel
+Loading weights from meta-llama/Llama-3.2-1B...
+`torch_dtype` is deprecated! Use `dtype` instead!
+INFO:     127.0.0.1:60056 - "POST /load_model HTTP/1.1" 200 OK
+Unloading previous model...
+Loading meta-llama/Meta-Llama-3-8B...
+Using model class: LlamaModel
+Loading weights from meta-llama/Meta-Llama-3-8B...
+Loading checkpoint shards: 100%|██████████████████████████████████████████| 4/4 [00:04<00:00,  1.01s/it]
+INFO:     127.0.0.1:60056 - "POST /load_model HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59292 - "OPTIONS /inference HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59292 - "POST /inference HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50692 - "POST /inference HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58620 - "POST /inference HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50632 - "POST /inference HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55220 - "POST /inference HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55356 - "POST /inference HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57306 - "OPTIONS /inference HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57306 - "POST /inference HTTP/1.1" 200 OK
+WARNING:  StatReload detected changes in 'server.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [7586]
+WARNING:  StatReload detected changes in 'server.py'. Reloading...
+INFO:     Started server process [93018]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Started server process [93377]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'server.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [93377]
+WARNING:  StatReload detected changes in 'server.py'. Reloading...
+INFO:     Started server process [94000]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Started server process [94263]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'server.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [94263]
+^C^C^CINFO:     Started server process [94628]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    Traceback (most recent call last):
+  File "/home/nlp/itaimond1/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/home/nlp/itaimond1/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nlp/itaimond1/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/home/nlp/itaimond1/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/home/nlp/itaimond1/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 1999, in _run_once
+    handle._run()
+  File "/home/nlp/itaimond1/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced/.venv/lib/python3.12/site-packages/uvicorn/server.py", line 70, in serve
+    with self.capture_signals():
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nlp/itaimond1/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced/.venv/lib/python3.12/site-packages/uvicorn/server.py", line 331, in capture_signals
+    signal.raise_signal(captured_signal)
+  File "/home/nlp/itaimond1/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 157, in _on_sigint
+    raise KeyboardInterrupt()
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced/.venv/lib/python3.12/site-packages/starlette/routing.py", line 701, in lifespan
+    await receive()
+  File "/home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced/.venv/lib/python3.12/site-packages/uvicorn/lifespan/on.py", line 137, in receive
+    return await self.receive_queue.get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nlp/itaimond1/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/asyncio/queues.py", line 158, in get
+    await getter
+asyncio.exceptions.CancelledError
+
+^CINFO:     Stopping reloader process [7582]
+/home/nlp/itaimond1/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ ^C
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ ^C
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ ^C
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ uv run uvicorn server:app --reload --port 8000
+INFO:     Will watch for changes in these directories: ['/home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [95195] using StatReload
+INFO:     Started server process [95197]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:58660 - "GET /model_status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58660 - "OPTIONS /load_model HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58672 - "GET /model_status HTTP/1.1" 200 OK
+Loading meta-llama/Llama-3.2-1B...
+Using model class: LlamaModel
+INFO:     127.0.0.1:58674 - "POST /load_model HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:37684 - "GET /model_status HTTP/1.1" 200 OK
+Loading meta-llama/Llama-3.2-1B...
+INFO:     127.0.0.1:37698 - "GET /model_status HTTP/1.1" 200 OK
+Using model class: LlamaModel
+INFO:     127.0.0.1:37684 - "POST /load_model HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:41124 - "GET /model_status HTTP/1.1" 200 OK
+Loading meta-llama/Llama-3.2-1B...
+INFO:     127.0.0.1:41130 - "GET /model_status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41130 - "GET /model_status HTTP/1.1" 200 OK
+Using model class: LlamaModel
+INFO:     127.0.0.1:41140 - "GET /model_status HTTP/1.1" 200 OK
+Loading meta-llama/Llama-3.2-1B...
+Using model class: LlamaModel
+INFO:     127.0.0.1:41130 - "POST /load_model HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:44612 - "GET /model_status HTTP/1.1" 200 OK
+Loading meta-llama/Llama-3.2-1B...
+INFO:     127.0.0.1:44618 - "GET /model_status HTTP/1.1" 200 OK
+Using model class: LlamaModel
+INFO:     127.0.0.1:44612 - "POST /load_model HTTP/1.1" 500 Internal Server Error
+WARNING:  StatReload detected changes in 'server.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [95197]
+INFO:     Started server process [102034]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'server.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [102034]
+INFO:     Started server process [102541]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'server.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [102541]
+INFO:     Started server process [102832]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [102832]
+INFO:     Stopping reloader process [95195]
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ uv run uvicorn server:app --reload --port 8000
+INFO:     Will watch for changes in these directories: ['/home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [104116] using StatReload
+INFO:     Started server process [104118]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:36672 - "GET /model_status HTTP/1.1" 200 OK
+Loading meta-llama/Llama-3.2-1B...
+INFO:     127.0.0.1:36684 - "GET /model_status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36684 - "GET /model_status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36698 - "GET /model_status HTTP/1.1" 200 OK
+Using model class: LlamaModel
+Loading meta-llama/Llama-3.2-1B...
+Using model class: LlamaModel
+INFO:     127.0.0.1:36684 - "POST /load_model HTTP/1.1" 500 Internal Server Error
+Loading meta-llama/Llama-3.2-1B-Instruct...
+tokenizer_config.json: 100%|██████████████████████████████████████████████| 54.5k/54.5k [00:00<00:00, 946kB/s]
+tokenizer.json: 100%|████████████████████████████████████████████████████| 9.09M/9.09M [00:00<00:00, 14.2MB/s]
+special_tokens_map.json: 100%|███████████████████████████████████████████████| 296/296 [00:00<00:00, 2.79MB/s]
+Using model class: LlamaModel
+config.json: 100%|███████████████████████████████████████████████████████████| 877/877 [00:00<00:00, 12.8MB/s]
+model.safetensors: 100%|██████████████████████████████████████████████████| 2.47G/2.47G [00:06<00:00, 376MB/s]
+INFO:     127.0.0.1:59342 - "POST /load_model HTTP/1.1" 500 Internal Server Error
+Loading meta-llama/Meta-Llama-3-8B...
+Using model class: LlamaModel
+INFO:     127.0.0.1:54518 - "POST /load_model HTTP/1.1" 500 Internal Server Error
+Loading TinyLlama/TinyLlama-1.1B-Chat-v1.0...
+tokenizer_config.json: 1.29kB [00:00, 3.95MB/s]
+tokenizer.model: 100%|█████████████████████████████████████████████████████| 500k/500k [00:00<00:00, 1.28MB/s]
+tokenizer.json: 1.84MB [00:00, 23.1MB/s]
+special_tokens_map.json: 100%|███████████████████████████████████████████████| 551/551 [00:00<00:00, 8.89MB/s]
+Using model class: LlamaModel
+config.json: 100%|███████████████████████████████████████████████████████████| 608/608 [00:00<00:00, 5.78MB/s]
+model.safetensors: 100%|██████████████████████████████████████████████████| 2.20G/2.20G [00:04<00:00, 460MB/s]
+INFO:     127.0.0.1:54524 - "POST /load_model HTTP/1.1" 500 Internal Server Error
+WARNING:  StatReload detected changes in 'server.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [104118]
+INFO:     Started server process [106698]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [106698]
+INFO:     Stopping reloader process [104116]
+/home/nlp/itaimond1/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ uv run uvicorn server:app --reload --port 8000
+INFO:     Will watch for changes in these directories: ['/home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [107386] using StatReload
+INFO:     Started server process [107388]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [107388]
+^C^CINFO:     Stopping reloader process [107386]
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ ^C
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ uv run uvicorn server:app --reload --port 8000
+INFO:     Will watch for changes in these directories: ['/home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [109833] using StatReload
+INFO:     Started server process [109835]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [109835]
+INFO:     Stopping reloader process [109833]
+(logit-lens-llama-advanced) (base) [itaimond1@dsinlp01 logit_lens_llama_advanced]$ uv run uvicorn server:app --reload --port 8000
+INFO:     Will watch for changes in these directories: ['/home/nlp/itaimond1/phd/logit_lens/logit_lens_llama_advanced']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [111724] using StatReload
+INFO:     Started server process [111726]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:52472 - "GET /model_status HTTP/1.1" 200 OK
+Loading meta-llama/Llama-3.2-1B...
+INFO:     127.0.0.1:52478 - "GET /model_status HTTP/1.1" 200 OK
+Using model class: LlamaModel
+Loading weights from meta-llama/Llama-3.2-1B...
+`torch_dtype` is deprecated! Use `dtype` instead!
+INFO:     127.0.0.1:52472 - "POST /load_model HTTP/1.1" 200 OK
+WARNING:  StatReload detected changes in 'server.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [111726]
+INFO:     Started server process [118391]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'server.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [118391]
+INFO:     Started server process [118697]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'server.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [118697]
+INFO:     Started server process [119151]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'server.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [119151]
+INFO:     Started server process [119391]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'server.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [119391]
+INFO:     Started server process [120078]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:58792 - "GET /model_status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58792 - "GET /model_status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58800 - "OPTIONS /load_model HTTP/1.1" 200 OK
+Loading meta-llama/Llama-3.2-1B...
+Using model class: LlamaModel
+Loading weights from meta-llama/Llama-3.2-1B...
+`torch_dtype` is deprecated! Use `dtype` instead!
+INFO:     127.0.0.1:58800 - "POST /load_model HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58800 - "OPTIONS /inference HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58800 - "POST /inference HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46852 - "POST /inference HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33528 - "OPTIONS /inference HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33528 - "POST /inference HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38230 - "OPTIONS /inference HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38230 - "POST /inference HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47590 - "POST /inference HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38382 - "POST /inference HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58536 - "OPTIONS /load_model HTTP/1.1" 200 OK
+Unloading previous model...
+Loading meta-llama/Meta-Llama-3-8B...
+Using model class: LlamaModel
+Loading weights from meta-llama/Meta-Llama-3-8B...
+ ... (more hidden) ...
+INFO:     127.0.0.1:58536 - "POST /load_model HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54912 - "OPTIONS /load_model HTTP/1.1" 200 OK
+Unloading previous model...
+Loading Qwen/Qwen3-4B-Base...
+ ... (more hidden) ...
+ ... (more hidden) ...
+ ... (more hidden) ...
+ ... (more hidden) ...
+Using model class: Qwen3Model
+Loading weights from Qwen/Qwen3-4B-Base...
+ ... (more hidden) ...
+ ... (more hidden) ...
+ ... (more hidden) ...
+ ... (more hidden) ...
+ ... (more hidden) ...
+ ... (more hidden) ...
+ ... (more hidden) ...
+generation_config.json: 100%|████████████████████████████████████████████████████████████████████████████████| 138/138 [00:00<00:00, 2.09MB/s]
+Mapped 399 weights successfully
+INFO:     127.0.0.1:54912 - "POST /load_model HTTP/1.1" 200 OK
